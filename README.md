@@ -1,4 +1,4 @@
-# YouTube Summarizer & Q&A Telegram Bot
+# Telegram YouTube Summarizer & Q&A Bot
 
 ## Overview
 
@@ -35,8 +35,8 @@ The bot uses:
 ### 1. Clone the repository
 
 ``` bash
-git clone <your-repo-url>
-cd YoutubeSummarizer
+git clone https://github.com/AryanAggarwal15/YoutubeSummarizerBot.git
+cd YoutubeSummarizerBot
 ```
 
 ### 2. Create virtual environment
@@ -59,7 +59,13 @@ Create a file named `.env` in the root folder:
     BOT_TOKEN=your_telegram_bot_token
     OPENROUTER_API_KEY=your_openrouter_api_key
 
-### 5. Run the bot
+### 5. Start OpenClaw Gateway (Terminal 1)
+
+``` bash
+$HOME\.openclaw\gateway.cmd
+```
+
+### 6. Start Telegram Bot (Terminal 2)
 
 ``` bash
 python bot.py
@@ -79,29 +85,7 @@ The bot follows this flow:
 6. bot.py sends result back to user via Telegram
 
 Flow Diagram:
-           User
-            │
-            ▼
-       Telegram App
-            │
-            ▼
-          bot.py
-         /      \
-        ▼        ▼
-transcript.py openrouter_client.py
-     │              │
-     ▼              ▼
-YouTube API     OpenRouter API
-     │              │
-     └──────┬───────┘
-            ▼
-         bot.py
-            │
-            ▼
-        Telegram
-            │
-            ▼
-           User
+User → Telegram → bot.py → (Transcript API + OpenRouter) → bot.py → Telegram → User
 
 
 ### Components
@@ -140,12 +124,16 @@ Cons: - Requires internet connection - API dependency
 
 ## Example Screenshots
 
+### Language Selection
 ![Language Selection](screenshots/language_selection.png)
 
+### English Summary
 ![English Summary](screenshots/english_summary.png)
 
+### Hindi Summary
 ![Hindi Summary](screenshots/hindi_summary.png)
 
+### Question & Answer
 ![Q&A Example](screenshots/qa_example.png)
 
 ------------------------------------------------------------------------
